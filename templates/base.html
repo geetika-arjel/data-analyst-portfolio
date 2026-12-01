@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Geetika Arjel{% endblock %} | Entry-Level Data Analyst</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+</head>
+<body>
+    <!-- Live Line Chart Background Canvas -->
+    <canvas id="analytics-bg"></canvas>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('home') }}" class="logo">PORTFOLIO<span>.py</span></a>
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}" class="nav-item {% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+                <a href="{{ url_for('about') }}" class="nav-item {% if request.endpoint == 'about' %}active{% endif %}">About</a>
+                <a href="{{ url_for('education') }}" class="nav-item {% if request.endpoint == 'education' %}active{% endif %}">Education</a>
+                <a href="{{ url_for('skills') }}" class="nav-item {% if request.endpoint == 'skills' %}active{% endif %}">Skills</a>
+                <a href="{{ url_for('projects') }}" class="nav-item {% if request.endpoint in ['projects', 'project'] %}active{% endif %}">Projects</a>
+                <a href="{{ url_for('achievements') }}" class="nav-item {% if request.endpoint == 'achievements' %}active{% endif %}">Achievements</a>
+                <a href="{{ url_for('contact') }}" class="nav-item {% if request.endpoint == 'contact' %}active{% endif %}">Contact</a>
+
+                {% if session.get('is_admin') %}
+                    <a href="{{ url_for('admin_dashboard') }}" class="tag active-admin-btn" style="margin: 0; text-decoration: none;">
+                        ⚙️ Admin Panel
+                    </a>
+                {% endif %}
+            </nav>
+            <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Light/Dark Mode">☀️ / 🌙</button>
+        </div>
+    </header>
+
+    <div class="flash-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="alert alert-{{ category }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <main class="app-container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Geetika Arjel | MCA Scholar at United International Business School. Engineered with Python Flask & SQLite.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

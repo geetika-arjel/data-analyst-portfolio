@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}About Me{% endblock %}
+
+{% block content %}
+<h2 class="page-title">About Me</h2>
+
+<div class="grid-2">
+    <div class="glass-card">
+        <h3>Profile Summary</h3>
+        <p style="margin-top: 0.75rem;">
+            I am an MCA Scholar at <strong>United International Business School (UIBS)</strong> with a strong academic background in Computer Applications and operational data analytics.
+        </p>
+        <p style="margin-top: 0.75rem;">
+            My experience spans hands-on data cleaning, ETL pipeline structuring, business reporting, and full-stack Python application engineering. I specialize in translating ambiguous business datasets into structured relational schemas and interactive visual dashboards.
+        </p>
+        <div class="tag-wrap">
+            <span class="tag">Bengaluru, India</span>
+            <span class="tag">+91 9696737705</span>
+            <span class="tag">arjelgeetika@gmail.com</span>
+        </div>
+    </div>
+
+    <div class="glass-card">
+        <h3>Career Objective</h3>
+        <p style="margin-top: 0.75rem;">
+            Targeting Entry-Level <strong>Data Analyst</strong>, <strong>Business Analytics</strong>, and <strong>Python Developer</strong> roles. Eager to contribute statistical modeling, SQL query optimization, and KPI reporting capabilities to optimize corporate decision-making and operational workflows.
+        </p>
+        <div style="margin-top: 1.25rem;">
+            <a href="{{ url_for('download_resume') }}" class="btn btn-primary" style="font-size: 0.85rem;">
+                Download Complete Resume PDF
+            </a>
+        </div>
+    </div>
+</div>
+
+<h3 style="margin: 2.5rem 0 1.25rem 0; font-size: 1.4rem;">Professional Experience</h3>
+
+<div style="display: flex; flex-direction: column; gap: 1.5rem;">
+    <div class="glass-card">
+        <div class="exp-header">
+            <h3>SeaSecure Shipping Services</h3>
+            <span class="exp-date">May 2025 – Feb 2026 | Bengaluru, India</span>
+        </div>
+        <p class="exp-role">Operations Analyst</p>
+        <ul class="exp-list">
+            <li>Managed shipment, vendor, route, timeline, and status data using structured Excel records and operational reports.</li>
+            <li>Performed data cleaning, ETL, organization, documentation, and reporting to support daily operations.</li>
+            <li>Coordinated with website development teams for requirement review, testing, and operational feedback.</li>
+        </ul>
+    </div>
+
+    <div class="glass-card">
+        <div class="exp-header">
+            <h3>Bandhan Group of Companies</h3>
+            <span class="exp-date">May 2024 – Jul 2024</span>
+        </div>
+        <p class="exp-role">Corporate Trainee – Business & Sales Operations</p>
+        <ul class="exp-list">
+            <li>Worked with sales and real-estate business data, performance tracking, market analysis, and reporting.</li>
+            <li>Participated in 60+ training sessions covering sales strategies, business processes, and performance improvement.</li>
+        </ul>
+    </div>
+
+    <div class="glass-card">
+        <div class="exp-header">
+            <h3>Sukh Sagar Designs & Marketing</h3>
+            <span class="exp-date">Aug 2024 – Sep 2024</span>
+        </div>
+        <p class="exp-role">SEO Intern – Digital Marketing</p>
+        <ul class="exp-list">
+            <li>Worked on on-page/off-page SEO, RankMath optimization, Google Business Profile, and content optimization, improving web reach by 20%+.</li>
+        </ul>
+    </div>
+
+    <div class="glass-card">
+        <div class="exp-header">
+            <h3>National P.G. College</h3>
+            <span class="exp-date">Sep 2023 – Sep 2024</span>
+        </div>
+        <p class="exp-role">President, Placement Cell – Leadership & Coordination</p>
+        <ul class="exp-list">
+            <li>Led placement activities, student coordination, company outreach, documentation, and placement-related data management.</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

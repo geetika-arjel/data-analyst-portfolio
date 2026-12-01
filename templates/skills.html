@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% block title %}Skills{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <h2 class="page-title" style="margin: 0;">Technical Skills & Competencies</h2>
+    <span class="tag">Analytics & Development Stack</span>
+</div>
+
+<div class="grid-2">
+    <!-- Card 1: Data & Analytics -->
+    <div class="glass-card">
+        <h3>Data & Analytics</h3>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 0.4rem;">
+            Core competencies in extracting, cleaning, transforming, and analyzing data.
+        </p>
+        <div class="tag-wrap">
+            <!-- Hardcoded Base Skills -->
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Data Analysis</span>
+            <span class="tag">EDA</span>
+            <span class="tag">ETL</span>
+            <span class="tag">Data Cleaning</span>
+            <span class="tag">Business Analytics</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">Advanced Excel (Pivot, VLOOKUP, XLOOKUP, Index-Match)</span>
+
+            <!-- Dynamically Added Skills (Same styling as all other tags) -->
+            {% if grouped_skills and 'Data & Analytics' in grouped_skills %}
+                {% for sk in grouped_skills['Data & Analytics'] %}
+                    <span class="tag">{{ sk.name }}</span>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Card 2: AI & Web Development -->
+    <div class="glass-card">
+        <h3>AI & Web Development</h3>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 0.4rem;">
+            Full-stack MVC architectures and client-side execution systems.
+        </p>
+        <div class="tag-wrap">
+            <!-- Hardcoded Base Skills -->
+            <span class="tag">Flask</span>
+            <span class="tag">SQLAlchemy</span>
+            <span class="tag">Jinja2</span>
+            <span class="tag">Pyodide (WASM)</span>
+            <span class="tag">AI / LLM Applications</span>
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+
+            <!-- Dynamically Added Skills -->
+            {% if grouped_skills and 'AI & Web Development' in grouped_skills %}
+                {% for sk in grouped_skills['AI & Web Development'] %}
+                    <span class="tag">{{ sk.name }}</span>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Card 3: Databases & Systems -->
+    <div class="glass-card">
+        <h3>Databases & Systems</h3>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 0.4rem;">
+            Persistence layers, version control, and development environments.
+        </p>
+        <div class="tag-wrap">
+            <!-- Hardcoded Base Skills -->
+            <span class="tag">MySQL</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">Jupyter Notebook</span>
+            <span class="tag">Google Colab</span>
+            <span class="tag">Microsoft 365</span>
+            <span class="tag">Canva</span>
+
+            <!-- Dynamically Added Skills -->
+            {% if grouped_skills and 'Databases & Systems' in grouped_skills %}
+                {% for sk in grouped_skills['Databases & Systems'] %}
+                    <span class="tag">{{ sk.name }}</span>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Card 4: IoT & Simulation -->
+    <div class="glass-card">
+        <h3>IoT & Simulation</h3>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 0.4rem;">
+            Microcomputing, sensor telemetry, and virtual environments.
+        </p>
+        <div class="tag-wrap">
+            <!-- Hardcoded Base Skills -->
+            <span class="tag">ESP32</span>
+            <span class="tag">IoT Simulation</span>
+            <span class="tag">Virtual Environment Simulation</span>
+            <span class="tag">Telemetry EDA</span>
+
+            <!-- Dynamically Added Skills -->
+            {% if grouped_skills and 'IoT & Simulation' in grouped_skills %}
+                {% for sk in grouped_skills['IoT & Simulation'] %}
+                    <span class="tag">{{ sk.name }}</span>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Naye Custom Cards (With user-entered Custom Description) -->
+    {% if grouped_skills %}
+        {% for category_name, skill_items in grouped_skills.items() %}
+            {% if category_name not in ['Data & Analytics', 'AI & Web Development', 'Databases & Systems', 'IoT & Simulation'] %}
+            <div class="glass-card" style="border-top: 3px solid var(--accent-indigo);">
+                <h3>{{ category_name }}</h3>
+                <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 0.4rem;">
+                    {{ cat_desc.get(category_name, 'Core competencies and technical implementation.') }}
+                </p>
+                <div class="tag-wrap">
+                    {% for sk in skill_items %}
+                        <span class="tag">{{ sk.name }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}

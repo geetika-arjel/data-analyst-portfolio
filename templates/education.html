@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Education{% endblock %}
+
+{% block content %}
+<h2 class="page-title">Academic Qualifications</h2>
+
+<div style="display: flex; flex-direction: column; gap: 1.5rem;">
+    <div class="glass-card">
+        <span class="tag" style="float: right;">2025 – Present</span>
+        <h3>Master of Computer Applications (MCA)</h3>
+        <h4 style="color: var(--accent-cyan); margin: 0.35rem 0;">United International Business School, Bengaluru</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+            Specialized curriculum covering Advanced Database Management Systems (DBMS), Full-Stack Python Frameworks (Flask), Data Science Toolkits, and Cloud Technologies.
+        </p>
+        <div class="tag-wrap">
+            <span class="tag">9.71 CGPA (Highest Semester 1 CGPA in PG Dept)</span>
+        </div>
+    </div>
+
+    <div class="glass-card">
+        <span class="tag" style="float: right;">2022 – 2025</span>
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <h4 style="color: var(--accent-cyan); margin: 0.35rem 0;">National Post Graduate College, Lucknow</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+            Core foundation in Object-Oriented Analysis, Relational Databases (SQL), Computer Networks, Data Structures, and Web Technologies.
+        </p>
+        <div class="tag-wrap">
+            <span class="tag">Graduated with Distinction</span>
+            <span class="tag">Placement Cell President</span>
+        </div>
+    </div>
+</div>
+{% endblock %}

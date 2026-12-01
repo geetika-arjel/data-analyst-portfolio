@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Database Records{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+    <h2 class="page-title" style="margin: 0;">SQLite Database Inquiries (`contact_messages`)</h2>
+    <span class="tag">Total Inquiries: {{ messages|length }}</span>
+</div>
+
+<div class="glass-card" style="overflow-x: auto; padding: 1.25rem;">
+    {% if messages %}
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--card-border); color: var(--accent-cyan); font-family: 'JetBrains Mono', monospace;">
+                    <th style="padding: 0.75rem;">ID</th>
+                    <th style="padding: 0.75rem;">Sender Name</th>
+                    <th style="padding: 0.75rem;">Email Address</th>
+                    <th style="padding: 0.75rem;">Subject</th>
+                    <th style="padding: 0.75rem;">Message Content</th>
+                    <th style="padding: 0.75rem;">Timestamp (UTC)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for msg in messages %}
+                <tr style="border-bottom: 1px solid var(--card-border);">
+                    <td style="padding: 0.75rem; font-family: 'JetBrains Mono', monospace; color: var(--accent-cyan);">#{{ msg.id }}</td>
+                    <td style="padding: 0.75rem; font-weight: 600;">{{ msg.name }}</td>
+                    <td style="padding: 0.75rem; color: var(--text-secondary);">{{ msg.email }}</td>
+                    <td style="padding: 0.75rem; font-weight: 500;">{{ msg.subject }}</td>
+                    <td style="padding: 0.75rem; color: var(--text-secondary); max-width: 300px;">{{ msg.message }}</td>
+                    <td style="padding: 0.75rem; font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; color: var(--text-secondary);">
+                        {{ msg.created_at.strftime('%d-%b-%Y %H:%M') }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="color: var(--text-secondary); text-align: center; padding: 2rem;">
+            Abhi database mein koi inquiry record nahi hai. Contact page se pehla message submit karein!
+        </p>
+    {% endif %}
+</div>
+{% endblock %}

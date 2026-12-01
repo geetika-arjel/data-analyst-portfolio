@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+        <span class="tag" style="background: rgba(16, 185, 129, 0.15); color: #10B981; border-color: rgba(16, 185, 129, 0.3);">
+            ● Authenticated Administrator
+        </span>
+        <h2 class="page-title" style="margin-top: 0.5rem; margin-bottom: 0;">Portfolio Content Management System</h2>
+    </div>
+    <div style="display: flex; gap: 0.75rem;">
+        <a href="{{ url_for('view_messages') }}" class="btn btn-secondary" style="font-size: 0.85rem;">
+            📬 View Inquiries ({{ messages|length }})
+        </a>
+        <a href="{{ url_for('logout') }}" class="btn btn-secondary" style="font-size: 0.85rem; color: #EF4444; border-color: rgba(239, 68, 68, 0.3);">
+            🚪 Logout
+        </a>
+    </div>
+</div>
+
+<!-- Quick Metric Cards -->
+<div class="grid-3" style="margin-bottom: 2.5rem;">
+    <div class="glass-card" style="padding: 1.25rem; text-align: center;">
+        <span style="font-size: 1.8rem; font-weight: 700; color: var(--accent-cyan);">{{ projects|length }}</span>
+        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Custom Projects</p>
+    </div>
+    <div class="glass-card" style="padding: 1.25rem; text-align: center;">
+        <span style="font-size: 1.8rem; font-weight: 700; color: var(--accent-indigo);">{{ skills|length }}</span>
+        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Dynamic Skills</p>
+    </div>
+    <div class="glass-card" style="padding: 1.25rem; text-align: center;">
+        <span style="font-size: 1.8rem; font-weight: 700; color: #10B981;">{{ achievements|length }}</span>
+        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Custom Milestones</p>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 1. MANAGE SKILLS (WITH CUSTOM DESCRIPTION) -->
+<!-- ========================================== -->
+<div class="glass-card" style="margin-bottom: 2.5rem;">
+    <h3 style="margin-bottom: 1rem; border-left: 3px solid var(--accent-indigo); padding-left: 0.6rem;">
+        Manage Skills (Total Dynamic Added: {{ skills|length }})
+    </h3>
+
+    <!-- Add Skill Form -->
+    <form action="{{ url_for('add_skill') }}" method="POST" class="form-box" style="margin-bottom: 1.5rem; background: rgba(0,0,0,0.15); padding: 1.25rem; border-radius: 8px;">
+        <div style="display: grid; grid-template-columns: 1.2fr 1.2fr 1.5fr; gap: 0.8rem;">
+            
+            <div class="field-group">
+                <label>Existing Category</label>
+                <select name="category_select" style="width: 100%; padding: 0.65rem; background: var(--input-bg); border: 1px solid var(--card-border); color: var(--text-primary); border-radius: 6px;">
+                    <option value="">-- Choose Existing Card --</option>
+                    <option value="Data & Analytics">Data & Analytics</option>
+                    <option value="AI & Web Development">AI & Web Development</option>
+                    <option value="Databases & Systems">Databases & Systems</option>
+                    <option value="IoT & Simulation">IoT & Simulation</option>
+                    {% for cat in existing_categories %}
+                        {% if cat not in ['Data & Analytics', 'AI & Web Development', 'Databases & Systems', 'IoT & Simulation'] %}
+                            <option value="{{ cat }}">{{ cat }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label>OR New Card Name</label>
+                <input type="text" name="category_custom" placeholder="e.g., Cloud & DevOps">
+            </div>
+
+            <div class="field-group">
+                <label>Skill Name *</label>
+                <input type="text" name="name" placeholder="e.g., Tableau / AWS / Docker" required>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr auto; gap: 0.8rem; align-items: flex-end; margin-top: 0.6rem;">
+            <div class="field-group">
+                <label>Card Description (Sirf naye card ke liye zaroori hai)</label>
+                <input type="text" name="category_desc" placeholder="e.g., Infrastructure, cloud data warehousing, and CI/CD pipelines.">
+            </div>
+            <button type="submit" class="btn btn-primary" style="padding: 0.65rem 1.4rem; font-size: 0.85rem; height: 42px;">
+                + Save Skill
+            </button>
+        </div>
+        <small style="color: var(--text-secondary); margin-top: 0.5rem; display: block;">
+            * Tip: Existing category select karne par Description fill karne ki zaroorat nahi hai.
+        </small>
+    </form>
+
+    <!-- Currently Added Custom Skills with Delete Buttons -->
+    {% if skills %}
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <h4 style="font-size: 0.95rem; color: var(--text-primary);">Dynamically Added Skills (Click ✕ to delete):</h4>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+            {% for sk in skills %}
+            <span class="tag" style="display: inline-flex; align-items: center; gap: 6px; padding: 0.4rem 0.75rem;">
+                <strong>[{{ sk.category }}]</strong> {{ sk.name }}
+                <form action="{{ url_for('delete_skill', id=sk.id) }}" method="POST" style="display: inline; margin-left: 4px;" onsubmit="return confirm('Remove {{ sk.name }}?');">
+                    <button type="submit" style="background: none; border: none; color: #EF4444; cursor: pointer; font-size: 0.85rem; padding: 0;" title="Delete">✕</button>
+                </form>
+            </span>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 0;">
+        Abhi koi dynamic skill add nahi ki gayi hai. Base hardcoded skills live page par display ho rahi hain.
+    </p>
+    {% endif %}
+</div>
+
+<!-- ========================================== -->
+<!-- 2. MANAGE PROJECTS -->
+<!-- ========================================== -->
+<div class="glass-card" style="margin-bottom: 2.5rem;">
+    <h3 style="margin-bottom: 1rem; border-left: 3px solid var(--accent-cyan); padding-left: 0.6rem;">
+        Manage Projects (Custom Added: {{ projects|length }})
+    </h3>
+
+    <!-- Add Project Form -->
+    <form action="{{ url_for('add_project') }}" method="POST" class="form-box" style="margin-bottom: 1.5rem; background: rgba(0,0,0,0.15); padding: 1.25rem; border-radius: 8px;">
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem;">
+            <div class="field-group">
+                <label>Project Title *</label>
+                <input type="text" name="title" placeholder="e.g., Telecom Churn Prediction" required>
+            </div>
+            <div class="field-group">
+                <label>Badge / Category</label>
+                <input type="text" name="badge" placeholder="e.g., Machine Learning">
+            </div>
+        </div>
+        <div class="field-group">
+            <label>Detailed Description *</label>
+            <textarea name="description" rows="2" placeholder="Explain the architecture, pipeline, and business outcome..." required></textarea>
+        </div>
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem;">
+            <div class="field-group">
+                <label>Technologies / Tags (Comma-separated) *</label>
+                <input type="text" name="tags" placeholder="e.g., Python, Scikit-Learn, Power BI" required>
+            </div>
+            <div class="field-group">
+                <label>Project URL (Optional)</label>
+                <input type="text" name="link" placeholder="e.g., https://github.com/...">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="align-self: flex-start; padding: 0.5rem 1.2rem; font-size: 0.85rem;">
+            + Add Project to Live Site
+        </button>
+    </form>
+
+    <!-- Projects Table -->
+    {% if projects %}
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
+            <thead>
+                <tr style="border-bottom: 1px solid var(--card-border); color: var(--accent-cyan); text-align: left;">
+                    <th style="padding: 0.6rem;">Title</th>
+                    <th style="padding: 0.6rem;">Badge</th>
+                    <th style="padding: 0.6rem;">Tags</th>
+                    <th style="padding: 0.6rem; text-align: right;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in projects %}
+                <tr style="border-bottom: 1px solid var(--card-border);">
+                    <td style="padding: 0.6rem; font-weight: 600;">{{ p.title }}</td>
+                    <td style="padding: 0.6rem;"><span class="tag" style="margin: 0; font-size: 0.75rem;">{{ p.badge }}</span></td>
+                    <td style="padding: 0.6rem; color: var(--text-secondary); font-size: 0.8rem;">{{ p.tags }}</td>
+                    <td style="padding: 0.6rem; text-align: right;">
+                        <form action="{{ url_for('delete_project', id=p.id) }}" method="POST" onsubmit="return confirm('Delete this project?');" style="display: inline;">
+                            <button type="submit" style="background: transparent; border: none; color: #EF4444; cursor: pointer; font-size: 0.85rem;">
+                                🗑️ Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 0;">
+        Abhi koi dynamic project add nahi kiya gaya hai. Base hardcoded projects live page par display ho rahe hain.
+    </p>
+    {% endif %}
+</div>
+
+<!-- ========================================== -->
+<!-- 3. MANAGE ACHIEVEMENTS -->
+<!-- ========================================== -->
+<div class="glass-card">
+    <h3 style="margin-bottom: 1rem; border-left: 3px solid #10B981; padding-left: 0.6rem;">
+        Manage Achievements & Papers (Custom Added: {{ achievements|length }})
+    </h3>
+
+    <!-- Add Achievement Form -->
+    <form action="{{ url_for('add_achievement') }}" method="POST" class="form-box" style="margin-bottom: 1.5rem; background: rgba(0,0,0,0.15); padding: 1.25rem; border-radius: 8px;">
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem;">
+            <div class="field-group">
+                <label>Title *</label>
+                <input type="text" name="title" placeholder="e.g., 1st Prize Hackathon" required>
+            </div>
+            <div class="field-group">
+                <label>Badge</label>
+                <input type="text" name="badge" placeholder="e.g., UIBS Award">
+            </div>
+            <div class="field-group">
+                <label>Icon Emoji</label>
+                <input type="text" name="icon" placeholder="🌟, 🥇, 🏆, 📄" value="🌟">
+            </div>
+        </div>
+        <div class="field-group">
+            <label>Description *</label>
+            <textarea name="description" rows="2" placeholder="Details of the accomplishment or paper summary..." required></textarea>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; align-items: center;">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" name="is_publication" value="1">
+                Is Research Paper?
+            </label>
+            <div class="field-group">
+                <input type="text" name="paper_link" placeholder="Publication URL (if research paper)">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="align-self: flex-start; padding: 0.5rem 1.2rem; font-size: 0.85rem;">
+            + Add Milestone / Publication
+        </button>
+    </form>
+
+    <!-- Achievements Table -->
+    {% if achievements %}
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
+            <thead>
+                <tr style="border-bottom: 1px solid var(--card-border); color: var(--accent-cyan); text-align: left;">
+                    <th style="padding: 0.6rem;">Icon</th>
+                    <th style="padding: 0.6rem;">Title</th>
+                    <th style="padding: 0.6rem;">Type</th>
+                    <th style="padding: 0.6rem; text-align: right;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in achievements %}
+                <tr style="border-bottom: 1px solid var(--card-border);">
+                    <td style="padding: 0.6rem; font-size: 1.2rem;">{{ a.icon }}</td>
+                    <td style="padding: 0.6rem; font-weight: 600;">{{ a.title }}</td>
+                    <td style="padding: 0.6rem;">
+                        <span class="tag" style="margin: 0; font-size: 0.75rem;">
+                            {{ "Research Paper" if a.is_publication else "Milestone" }}
+                        </span>
+                    </td>
+                    <td style="padding: 0.6rem; text-align: right;">
+                        <form action="{{ url_for('delete_achievement', id=a.id) }}" method="POST" onsubmit="return confirm('Delete this milestone?');" style="display: inline;">
+                            <button type="submit" style="background: transparent; border: none; color: #EF4444; cursor: pointer; font-size: 0.85rem;">
+                                🗑️ Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 0;">
+        Abhi koi dynamic milestone add nahi kiya gaya hai. Base hardcoded records live page par display ho rahe hain.
+    </p>
+    {% endif %}
+</div>
+{% endblock %}

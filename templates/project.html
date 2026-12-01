@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<h2 class="page-title">Key Projects</h2>
+
+<div class="grid-2">
+    <!-- Project 1 -->
+    <div class="glass-card">
+        <span class="tag" style="float: right;">Full-Stack & WASM</span>
+        <h3>Personal Developer Sandbox</h3>
+        <p style="color: var(--text-secondary); margin: 0.75rem 0; font-size: 0.88rem;">
+            Developed a full-stack portfolio platform with Flask, SQLAlchemy, SQLite, Jinja2, and responsive UI. Built a Developer Sandbox concept for in-browser Python execution using Pyodide (client-side execution without server overhead). Designed structured database models for projects, skills, and developer content.
+        </p>
+        <div class="tag-wrap">
+            <span class="tag">Flask</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">Pyodide</span>
+            <span class="tag">Jinja2</span>
+            <span class="tag">JavaScript</span>
+        </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="glass-card">
+        <span class="tag" style="float: right;">Data Science & BI</span>
+        <h3>Retail Customer Behavior & Sales Analytics</h3>
+        <p style="color: var(--text-secondary); margin: 0.75rem 0; font-size: 0.88rem;">
+            Cleaned and analyzed retail sales datasets using Python and SQL to identify key purchase patterns and segments. Built an interactive Power BI dashboard with KPI summaries to communicate customer insights.
+        </p>
+        <div class="tag-wrap">
+            <span class="tag">SQL</span>
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">Advanced Excel</span>
+            <span class="tag">EDA</span>
+        </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="glass-card">
+        <span class="tag" style="float: right;">AI & Workflows</span>
+        <h3>Career Pilot – AI Placement Intelligence</h3>
+        <p style="color: var(--text-secondary); margin: 0.75rem 0; font-size: 0.88rem;">
+            Developed an AI-enabled placement intelligence platform featuring career alignment, skill-gap analysis, and role matching. Designed workflows for aggregating opportunities and supporting placement decision-making using structured career data.
+        </p>
+        <div class="tag-wrap">
+            <span class="tag">Python</span>
+            <span class="tag">AI / LLMs</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">APIs</span>
+            <span class="tag">JSON</span>
+        </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="glass-card">
+        <span class="tag" style="float: right;">IoT & Telemetry</span>
+        <h3>Smart CUE Analysis – Gaming & IoT</h3>
+        <p style="color: var(--text-secondary); margin: 0.75rem 0; font-size: 0.88rem;">
+            Developed an IoT-based CUE analysis system for gaming use cases using ESP32 and microcomputing modules. Applied ETL, EDA, data processing, and virtual-environment simulation to analyze operational telemetry data.
+        </p>
+        <div class="tag-wrap">
+            <span class="tag">Python</span>
+            <span class="tag">ESP32</span>
+            <span class="tag">IoT</span>
+            <span class="tag">ETL</span>
+            <span class="tag">EDA</span>
+            <span class="tag">Simulation</span>
+        </div>
+    </div>
+
+    <!-- Project 5 -->
+    <div class="glass-card">
+        <span class="tag" style="float: right;">Frontend Web</span>
+        <h3>Uma Classes – Responsive Web Platform</h3>
+        <p style="color: var(--text-secondary); margin: 0.75rem 0; font-size: 0.88rem;">
+            Developed a responsive coaching website with structured course listings, instructor profiles, and enquiry handling.
+        </p>
+        <div class="tag-wrap">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+        </div>
+    </div>
+    <!-- Future Added Projects from Admin / Database -->
+    {% if custom_projects %}
+        {% for p in custom_projects %}
+        <div class="glass-card" style="border-top: 2px solid var(--accent-cyan);">
+            <span class="tag" style="float: right;">{{ p.badge }}</span>
+            <h3>{{ p.title }}</h3>
+            <p style="color: var(--text-secondary); margin: 0.75rem 0; font-size: 0.88rem; line-height: 1.5;">
+                {{ p.description }}
+            </p>
+            <div class="tag-wrap">
+                {% for tag in p.tags.split(',') %}
+                    <span class="tag">{{ tag.strip() }}</span>
+                {% endfor %}
+            </div>
+            {% if p.link %}
+            <div style="margin-top: 1rem;">
+                <a href="{{ p.link }}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); font-size: 0.85rem;">
+                    View Project ↗
+                </a>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}

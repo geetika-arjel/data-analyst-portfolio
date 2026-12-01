@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% block title %}Achievements & Publications{% endblock %}
+
+{% block content %}
+<h2 class="page-title">Achievements & Milestones</h2>
+
+<div class="grid-2">
+    <div class="glass-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div style="font-size: 1.8rem;">🌟</div>
+            <span class="tag">Academic Milestone</span>
+        </div>
+        <h3 style="margin-top: 0.5rem; font-size: 1.2rem;">9.71 CGPA – Highest in PG Department</h3>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 0.4rem;">
+            Secured the highest Semester 1 CGPA across the entire Postgraduate Department at United International Business School (UIBS).
+        </p>
+    </div>
+
+    <div class="glass-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div style="font-size: 1.8rem;">🥇</div>
+            <span class="tag">Technical 1st Prize</span>
+        </div>
+        <h3 style="margin-top: 0.5rem; font-size: 1.2rem;">1st Prize – Python Game Development</h3>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 0.4rem;">
+            Won 1st Prize in the Python Game Development Hackathon/Competition organized at UIBS.
+        </p>
+    </div>
+
+    <div class="glass-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div style="font-size: 1.8rem;">🏆</div>
+            <span class="tag">Media & Production</span>
+        </div>
+        <h3 style="margin-top: 0.5rem; font-size: 1.2rem;">1st Prize – 120-Second Video Competition</h3>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 0.4rem;">
+            Awarded 1st Prize for creative scripting, digital communication, and rapid visual storytelling at UIBS.
+        </p>
+    </div>
+
+    <div class="glass-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div style="font-size: 1.8rem;">👥</div>
+            <span class="tag">Student Leadership</span>
+        </div>
+        <h3 style="margin-top: 0.5rem; font-size: 1.2rem;">President – Placement Cell</h3>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 0.4rem;">
+            Spearheaded placement activities, corporate company outreach, student coordination, and institutional recruitment record management at National P.G. College (2023–2024).
+        </p>
+    </div>
+</div>
+
+<h3 style="margin: 3rem 0 1.25rem 0; font-size: 1.5rem; border-left: 4px solid var(--accent-indigo); padding-left: 0.75rem;">
+    Peer-Reviewed Research Publications
+</h3>
+
+<div style="display: flex; flex-direction: column; gap: 1.5rem;">
+    <!-- Publication 1: SVM Paper -->
+    <div class="glass-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem;">
+            <div>
+                <span class="tag" style="background: rgba(99, 102, 241, 0.15); border-color: rgba(99, 102, 241, 0.35);">
+                    IJPREMS Journal (2024)
+                </span>
+                <h3 style="margin-top: 0.6rem; font-size: 1.25rem;">Sarcasm Detection Using SVM</h3>
+                <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-top: 0.2rem; font-family: 'JetBrains Mono', monospace;">
+                    Paper ID: IJPREMS40900007492 | Vol. 04, Issue 09, Sep 2024
+                </p>
+            </div>
+            <a href="https://www.ijprems.com/ijprems-paper/sarcasm-detection-using-svm-a-machine-learning-approach-with-a-comparative-study" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size: 0.85rem; padding: 0.5rem 1rem;">
+                View Published Paper ↗
+            </a>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.75rem; line-height: 1.5;">
+            Authored a machine learning research paper analyzing sentiment nuances and textual sarcasm using Support Vector Machines (SVM) with comparative feature classification.
+        </p>
+    </div>
+
+    <!-- Publication 2: Dead Internet Theory Paper -->
+    <div class="glass-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem;">
+            <div>
+                <span class="tag" style="background: rgba(6, 182, 212, 0.15); border-color: rgba(6, 182, 212, 0.35);">
+                    IRJWEB / IRJEDT Journal (2025) – First Author
+                </span>
+                <h3 style="margin-top: 0.6rem; font-size: 1.25rem;">Dead Internet Theory & Generative AI</h3>
+                <p style="color: var(--accent-cyan); font-size: 0.85rem; margin-top: 0.2rem; font-family: 'JetBrains Mono', monospace;">
+                    International Research Journal of Education and Technology (IRJEDT)
+                </p>
+            </div>
+            <a href="https://www.irjweb.com/viewarticle.php?aid=Dead-Internet-Theory-and-how-Generative-AI-has-contributed-to-realizing-it" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size: 0.85rem; padding: 0.5rem 1rem;">
+                View Published Paper ↗
+            </a>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.75rem; line-height: 1.5;">
+            Investigated the proliferation of Generative AI systems, synthetic media generation, algorithmic bots, and their structural impact on web ecosystems and organic content consumption.
+        </p>
+    </div>
+    <!-- Future Added Milestones from Admin -->
+    {% if custom_achievements %}
+    <h3 style="margin: 2.5rem 0 1rem 0; font-size: 1.3rem;">Recently Added Accomplishments</h3>
+    <div class="grid-2">
+        {% for a in custom_achievements %}
+        <div class="glass-card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div style="font-size: 1.8rem;">{{ a.icon }}</div>
+                <span class="tag">{{ a.badge }}</span>
+            </div>
+            <h3 style="margin-top: 0.5rem; font-size: 1.2rem;">{{ a.title }}</h3>
+            <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 0.4rem;">
+                {{ a.description }}
+            </p>
+            {% if a.paper_link %}
+            <div style="margin-top: 0.75rem;">
+                <a href="{{ a.paper_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">
+                    View Link ↗
+                </a>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

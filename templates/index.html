@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero-split">
+    <!-- Left Hero: Identity, Avatar & CTAs -->
+    <div class="hero-left">
+        <div class="avatar-container">
+            <img src="{{ url_for('static', filename='images/geet.jpeg') }}" 
+                 onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/geet.jpg') }}';" 
+                 alt="Geetika Arjel" 
+                 class="profile-avatar">
+        </div>
+        <div class="badge-open">
+            <span class="pulse-circle"></span> Open to Data Analyst Roles
+        </div>
+        <h1 class="hero-headline">Geetika Arjel – Entry Level Data Analyst</h1>
+    
+        <div class="hero-btn-group">
+            <a href="{{ url_for('download_resume') }}" class="btn btn-primary">
+                Download Resume
+            </a>
+            <a href="{{ url_for('contact') }}" class="btn btn-secondary">
+                Contact Me
+            </a>
+        </div>
+    </div>
+
+    <!-- Right Hero: Developer Sandbox Console -->
+    <div class="hero-right">
+        <div class="terminal-card">
+            <div class="terminal-topbar">
+                <div class="traffic-lights">
+                    <span class="light red"></span>
+                    <span class="light yellow"></span>
+                    <span class="light green"></span>
+                </div>
+                <span class="terminal-title">bash – geetika@uibs-analytics:~</span>
+                <span id="wasm-badge" class="wasm-pill">● Python Ready</span>
+            </div>
+
+            <div class="terminal-screen" id="terminal-screen">
+                <p class="t-cmd"><span class="t-prompt">$</span> python -c "import pandas as pd; df = pd.read_sql('SELECT metrics, kpi FROM candidate'); print(df.describe())"</p>
+                <p class="t-res">       metrics_score  queries_optimized  reports_generated
+count       12.00000          45.000000          28.000000
+mean        94.65000         128.400000          42.100000
+max         99.80000         350.000000          95.000000</p>
+                <p class="t-cmd"><span class="t-prompt">&gt;&gt;&gt;</span> # Try Python: print("Hello World") or [x*2 for x in [1,2,3]]</p>
+            </div>
+
+            <div class="terminal-chips">
+                <button type="button" class="chip" onclick="runTerminalChip('skills_matrix')">[run: skills_matrix]</button>
+                <button type="button" class="chip" onclick="runTerminalChip('project_showcase')">[run: project_showcase]</button>
+                <button type="button" class="chip" onclick="runTerminalChip('download_cv')">[run: download_cv]</button>
+            </div>
+
+            <div class="terminal-input-row">
+                <span class="t-prompt">&gt;&gt;&gt;</span>
+                <input type="text" id="terminal-input" class="t-input" placeholder="Execute Python in WASM (e.g. 2**10 or print('Hi'))" autocomplete="off">
+                <button type="button" class="btn-run" onclick="handleInputRun()">Run</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RECRUITER-ALIGNED: End-to-End Data Analysis Lifecycle Cards -->
+<section style="margin-top: 3.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.25rem;">
+        <div>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent-cyan); font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Analytical Execution Framework</span>
+            <h2 style="font-size: 1.6rem; font-weight: 700; margin-top: 0.2rem;">How I Execute Data Analysis: From Problem to Insight</h2>
+        </div>
+        <span style="font-size: 0.85rem; color: var(--text-secondary);">Core Data Analyst Stack & Implementation</span>
+    </div>
+
+    <div class="grid-3">
+        <!-- Step 1 -->
+        <div class="glass-card" style="border-top: 3px solid var(--accent-cyan);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+                <span class="tag" style="margin: 0; font-size: 0.75rem;">STEP 01</span>
+                <span style="font-size: 1.2rem;">📥</span>
+            </div>
+            <h3 style="font-size: 1.15rem; font-weight: 700;">Data Extraction & Schema Querying</h3>
+            <p style="color: var(--text-secondary); font-size: 0.86rem; margin-top: 0.5rem; line-height: 1.5;">
+                Extracting structured records across relational schemas, handling multi-table aggregations, and structuring reliable data ingestion pipelines.
+            </p>
+            <div style="margin-top: 0.85rem;">
+                <strong style="font-size: 0.78rem; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.5px;">My Tools & Applied Skills:</strong>
+                <div class="tag-wrap" style="margin-top: 0.4rem;">
+                    <span class="tag">SQL (Complex Joins)</span>
+                    <span class="tag">MySQL & SQLite</span>
+                    <span class="tag">ETL Workflows</span>
+                    <span class="tag">Advanced Excel</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="glass-card" style="border-top: 3px solid var(--accent-indigo);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+                <span class="tag" style="margin: 0; font-size: 0.75rem;">STEP 02</span>
+                <span style="font-size: 1.2rem;">⚙️</span>
+            </div>
+            <h3 style="font-size: 1.15rem; font-weight: 700;">Data Cleaning & Exploratory Analysis</h3>
+            <p style="color: var(--text-secondary); font-size: 0.86rem; margin-top: 0.5rem; line-height: 1.5;">
+                Treating missing values, removing anomalies, creating feature transformations, and evaluating statistical distributions to uncover trends.
+            </p>
+            <div style="margin-top: 0.85rem;">
+                <strong style="font-size: 0.78rem; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.5px;">My Tools & Applied Skills:</strong>
+                <div class="tag-wrap" style="margin-top: 0.4rem;">
+                    <span class="tag">Python</span>
+                    <span class="tag">Pandas</span>
+                    <span class="tag">EDA</span>
+                    <span class="tag">Data Wrangling</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="glass-card" style="border-top: 3px solid #10B981;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+                <span class="tag" style="margin: 0; font-size: 0.75rem;">STEP 03</span>
+                <span style="font-size: 1.2rem;">📊</span>
+            </div>
+            <h3 style="font-size: 1.15rem; font-weight: 700;">Business Reporting & KPI Dashboards</h3>
+            <p style="color: var(--text-secondary); font-size: 0.86rem; margin-top: 0.5rem; line-height: 1.5;">
+                Translating raw findings into executive reports, tracking operational performance metrics, and building interactive visual dashboards.
+            </p>
+            <div style="margin-top: 0.85rem;">
+                <strong style="font-size: 0.78rem; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.5px;">My Tools & Applied Skills:</strong>
+                <div class="tag-wrap" style="margin-top: 0.4rem;">
+                    <span class="tag">Power BI</span>
+                    <span class="tag">Pivot Tables & XLOOKUP</span>
+                    <span class="tag">Operational Reporting</span>
+                    <span class="tag">Flask Integration</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
