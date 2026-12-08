@@ -1,12 +1,15 @@
 # Geetika Arjel — Data & Business Analytics Portfolio
 
+**Live Portfolio:** https://geetika-portfolio-dsl2.onrender.com *(hosted on Render's free tier — may take ~50s to wake up on first visit)*
+
 A Flask-based personal developer and analytics portfolio showcasing projects, skills, education, achievements, resume access, and interactive inquiries.
 
 ## Tech Stack
-* **Backend & Web Framework:** Python, Flask
-* **Frontend:** HTML5, CSS3, JavaScript, Jinja2 templates
-* **Data & Analytics Focus:** Python, SQL, Pandas, EDA, ETL, Power BI, Excel
-* **Version Control:** Git & GitHub
+- **Backend & Web Framework:** Python, Flask
+- **Database:** SQLite, SQLAlchemy
+- **Frontend:** HTML5, CSS3, JavaScript, Jinja2 templates
+- **Data & Analytics Focus:** Python, SQL, Pandas, EDA, ETL, Power BI, Excel
+- **Version Control & Deployment:** Git, GitHub, Render
 
 ## Project Structure
 
@@ -18,43 +21,39 @@ data-analyst-portfolio/
 ├── README.md
 ├── static/
 │   ├── Geetika_Arjel_Resume.pdf
-│   ├── css/
-│   │   └── style.css
-│   ├── images/
-│   │   └── geet.jpeg
-│   └── js/
-│       └── main.js
+│   ├── css/style.css
+│   ├── images/geet.jpeg
+│   └── js/main.js
 └── templates/
-    ├── about.html
-    ├── achievements.html
-    ├── admin.html
     ├── base.html
-    ├── contact.html
-    ├── education.html
     ├── index.html
-    ├── login.html
-    ├── messages.html
+    ├── about.html
     ├── project.html
-    └── skills.html
+    ├── skills.html
+    ├── education.html
+    ├── achievements.html
+    ├── contact.html
+    ├── login.html
+    ├── admin.html
+    └── messages.html
 ```
 
-## Local Setup
+## Running Locally
 
-1. Clone the repository:
+1. Clone the repository and open the folder:
    ```bash
    git clone [https://github.com/geetika-arjel/data-analyst-portfolio.git](https://github.com/geetika-arjel/data-analyst-portfolio.git)
    cd data-analyst-portfolio
    ```
-2. Create and activate a virtual environment:
+
+2. Create a virtual environment and install dependencies:
    ```bash
    python -m venv venv
    venv\Scripts\activate
-   ```
-3. Install dependencies:
-   ```bash
    pip install -r requirements.txt
    ```
-4. Run the Flask application:
+
+3. Set up your `.env` file (with `SECRET_KEY` and any local config variables) and run the app:
    ```bash
    python app.py
    ```
